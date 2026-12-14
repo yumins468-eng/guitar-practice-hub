@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Practice Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="nav">
+        <a class="brand" href="#dashboard">♫ Guitar Practice Hub</a>
+        <nav aria-label="Main navigation">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#practice">Practice</a>
+            <a href="#discover">Discover</a>
+            <a href="#library">Library</a>
+            <a href="#progress">Progress</a>
+        </nav>
+    </header>
+    <main>
+        <!-- Dashboard -->
+        <section id="dashboard">
+            <h1>Guitar Practice Hub</h1>
+            <p>Plan your practice and track your progress.</p>
+            <div class="stats">
+                <article>Saved songs<strong id="song-count">0</strong></article>
+                <article>Completed songs<strong id="complete-count">0</strong></article>
+            </div>
+        </section>
+        <!-- Practice -->
+        <section id="practice" class="two">
+            <article class="panel">
+                <h2>Practice Recommendation</h2>
+                <form id="plan-form">
+                    <label for="level">Skill level</label>
+                    <select id="level" required>
+                        <option value="">Choose your level</option>
+                        <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                    </select>
+                    <label for="goal">Practice goal</label>
+                    <select id="goal" required>
+                        <option value="">Choose your goal</option>
+                        <option>Chords &amp; Rhythm</option><option>Lead Guitar</option>
+                        <option>Technique</option><option>Song Practice</option>
+                    </select>
+                    <label for="minutes">Available time (minutes)</label>
+                    <input id="minutes" type="number" min="5" max="180" required value="30">
+                    <button type="submit">Generate routine</button>
+                </form>
+            </article>
+            <article class="panel" id="routine">
+                <h2>Practice Routine</h2>
+                <p id="routine-caption" class="muted">Your routine will appear here.</p>
+                <progress id="routine-progress" max="100" value="0" aria-label="Routine progress"></progress>
+                <p id="routine-status">0% complete</p>
+                <div id="routine-list" class="stack"></div>
+            </article>
+        </section>
+        <!-- Discover Music -->
+        <section id="discover" class="panel">
+            <h2>Discover Music</h2>
+            <form id="search-form" action="https://www.youtube.com/results" method="get" target="_blank" rel="noopener">
+                <label for="music-search">Song title or artist</label>
+                <input id="music-search" name="search_query" type="text" required>
+                <button type="submit">Search YouTube</button>
+            </form>
+        </section>
+        <!-- Song Library -->
+        <section id="library" class="two">
+            <article class="panel">
+                <h2 id="song-form-title">Add a song</h2>
+                <form id="song-form">
+                    <label for="song-title">Song title</label>
+                    <input id="song-title" type="text" required maxlength="120">
+                    <label for="artist">Artist</label>
+                    <input id="artist" type="text" required maxlength="120">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" required>
+                        <option value="">Choose difficulty</option>
+                        <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                    </select>
+                    <button type="submit" id="save-song">Add to library</button>
+                    <button type="button" class="secondary" id="cancel-edit" hidden>Cancel edit</button>
+                    <p id="song-message" class="message"></p>
+                </form>
+            </article>
+            <article class="panel">
+                <h2>My Song Library</h2>
+                <label for="library-search">Search library</label>
+                <input id="library-search" type="search">
+                <label for="filter">Difficulty</label>
+                <select id="filter">
+                    <option value="All">All levels</option>
+                    <option>Beginner</option><option>Intermediate</option><option>Advanced</option>
+                </select>
+                <div id="song-list" class="stack"></div>
+            </article>
+        </section>
+        <!-- Song Progress -->
+        <section id="progress" class="panel">
+            <h2>Song Progress</h2>
+            <label for="progress-song">Select a song</label>
+            <select id="progress-song"><option value="">No songs yet</option></select>
+            <div id="song-progress-area"></div>
+        </section>
+    </main>
+    <footer>Guitar Practice Hub &copy; 2026</footer>
+    <script src="script.js"></script>
+</body>
+</html>
